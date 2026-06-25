@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+
+  postgres-db:
+    image: postgres:16
+    container_name: postgres-db
+    environment:
+      POSTGRES_DB: employeedb
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+
+  employee-api:
+    build: .
+    container_name: employee-api
+    ports:
+      - "8080:8080"
+    depends_on:
+      - postgres-db
